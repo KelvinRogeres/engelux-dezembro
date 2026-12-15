@@ -32,6 +32,7 @@
   --largura: 1280px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --faixa: 38px;
+  --destaque: #FF8A5C;             /* palavras emocionais do título */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -116,10 +117,10 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .lockup__1 { display: flex !important; align-items: baseline; gap: calc(var(--lk) * .035); }
 .lockup__1 .lockup__tem { font-size: calc(var(--lk) * .215); letter-spacing: -.01em; }
 .lockup__1 em { font-size: calc(var(--lk) * .66); }
-.lockup__2 { font-size: calc(var(--lk) * .212); letter-spacing: -.012em; margin: calc(var(--lk) * .05) 0 calc(var(--lk) * -.015) calc(var(--lk) * .42); }
-.lockup__3 { display: flex !important; align-items: baseline; margin-left: calc(var(--lk) * .04); }
+.lockup em { color: var(--destaque); }
+.lockup__2 { font-size: calc(var(--lk) * .235); letter-spacing: -.015em; margin: calc(var(--lk) * .04) 0 calc(var(--lk) * .01); }
+.lockup__3 { display: flex !important; align-items: baseline; margin-left: calc(var(--lk) * -.035); }
 .lockup__3 em { font-size: var(--lk); line-height: .98; }
-.lockup__ponto { font-size: calc(var(--lk) * .2); margin-left: calc(var(--lk) * .01); }
 
 /* Oferta: faixa de fios finos como no KV */
 .oferta { display: grid; grid-template-columns: auto 1fr; border: 1px solid var(--fio); }
@@ -373,7 +374,7 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
    ========================================================================== */
 .js [data-rev] { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
 .js [data-rev].is-in { opacity: 1; transform: none; }
-.js .lockup em { background: linear-gradient(100deg, #fff 0%, #fff 40%, #FFD3AE 50%, #fff 60%, #fff 100%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.js .lockup em { background: linear-gradient(100deg, var(--destaque) 0%, var(--destaque) 40%, #FFE2CC 50%, var(--destaque) 60%, var(--destaque) 100%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 .js .lockup.is-in em { animation: clarao 1.8s var(--ease) .5s both; }
 .js .lockup.is-in .lockup__3 em { animation-delay: .85s; }
 @keyframes clarao { from { background-position: 100% 0; } to { background-position: 0% 0; } }
