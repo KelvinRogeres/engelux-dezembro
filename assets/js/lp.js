@@ -557,12 +557,30 @@
      5. CTA FIXO (celular): aparece quando nenhum formulário está na tela e
         some enquanto a pessoa preenche
      ------------------------------------------------------------------------ */
+  /* Chamada dos botões: quando o botão entra na tela ele "acende" (brilho que
+     atravessa + halo; a seta dá um toque nos de contorno). Toca no máximo 2
+     vezes por botão para não virar ruído. Desligado com redução de movimento. */
+  var semMov = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!semMov && 'IntersectionObserver' in window) {
+    var ioBtn = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        var b = en.target, n = +(b.getAttribute('data-chamou') || 0);
+        if (!en.isIntersecting) { b.classList.remove('is-chama'); return; }
+        if (n >= 2 || b.disabled || b.closest('.is-escolhido, .is-enviando')) return;
+        b.setAttribute('data-chamou', n + 1);
+        b.classList.add('is-chama');
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.95 });
+    $$('.btn').forEach(function (b) { if (!b.closest('[data-fixo]')) ioBtn.observe(b); });
+  }
+
   var fixo = $('[data-fixo]');
   if (fixo && 'IntersectionObserver' in window) {
     var visiveis = {}, rolou = false;
     var atualizar = function () {
       var on = rolou && !Object.keys(visiveis).some(function (k) { return visiveis[k]; });   /* formulário na tela (inclusive em preenchimento) = CTA oculto */
       fixo.classList.toggle('is-on', on);
+      $('a', fixo).classList.toggle('is-chama', on && !semMov);
       fixo.setAttribute('aria-hidden', String(!on));
       $('a', fixo).tabIndex = on ? 0 : -1;
     };

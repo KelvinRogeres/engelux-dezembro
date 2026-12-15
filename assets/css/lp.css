@@ -69,6 +69,16 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .btn--luz::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); }
 .btn--luz:hover::after, .btn--luz:focus-visible::after { transform: translateX(120%); transition: transform .7s var(--ease); }
 .btn--luz:hover { box-shadow: 0 14px 34px -12px rgba(236, 118, 44, .95); }
+/* chamada ao entrar na tela (classe posta pelo lp.js) */
+.btn--luz.is-chama { animation: btn-halo 3.4s var(--ease) .5s 3 both; }
+.btn--luz.is-chama::after { animation: btn-brilho 3.4s var(--ease) .5s 3 both; }
+.btn--luz.is-chama:hover, .btn--luz.is-chama:hover::after { animation: none; }
+.btn--fio.is-chama { animation: btn-fio 3.4s var(--ease) .6s 2 both; }
+.btn.is-chama .seta { animation: btn-seta 3.4s var(--ease) .6s 3 both; }
+@keyframes btn-brilho { 0% { transform: translateX(-120%); } 26%, 100% { transform: translateX(120%); } }
+@keyframes btn-halo { 0% { box-shadow: 0 10px 28px -12px rgba(236, 118, 44, .8), 0 0 0 0 rgba(245, 146, 72, .6); } 30%, 100% { box-shadow: 0 10px 28px -12px rgba(236, 118, 44, .8), 0 0 0 14px rgba(245, 146, 72, 0); } }
+@keyframes btn-fio { 0% { box-shadow: 0 0 0 0 rgba(211, 141, 97, .55); background-color: rgba(211, 141, 97, 0); } 12% { background-color: rgba(211, 141, 97, .16); } 30%, 100% { box-shadow: 0 0 0 12px rgba(211, 141, 97, 0); background-color: rgba(211, 141, 97, 0); } }
+@keyframes btn-seta { 0%, 30%, 100% { transform: none; } 10% { transform: translateX(6px); } 18% { transform: translateX(1px); } 24% { transform: translateX(4px); } }
 .btn--fio { border: 1px solid var(--cobre); color: var(--branco); }
 .btn--fio:hover { background: var(--cobre); color: var(--tinta); }
 .btn--bloco { width: 100%; }
