@@ -369,6 +369,12 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .fixo__txt strong { display: block; font-size: 15px; color: #fff; letter-spacing: -.01em; }
 .fixo .btn { min-height: 48px; padding: 12px 20px; font-size: 15px; flex: none; }
 
+/* --- Profundidade na rolagem (lp.js escreve --py; sem JS ou com movimento reduzido fica 0) --- */
+.hero__foto, .hero__brasa { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+.hero .brilho--a { transform: translate3d(0, var(--py, 0px), 0) !important; will-change: transform; }
+.fim__foto { overflow: hidden; }
+.fim__foto img { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); will-change: transform; }
+
 /* ==========================================================================
    ENTRADAS (só com JS; sem JS tudo aparece)
    ========================================================================== */
@@ -503,7 +509,7 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 
   .fim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 470px); column-gap: clamp(40px, 4vw, 72px); align-items: center; padding: 0 max(var(--margem), calc((100vw - 1560px) / 2)) 0 0; min-height: 720px; }
   .fim__foto { position: absolute; inset: 0 34% 0 0; height: auto; max-height: none; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent 100%); mask-image: linear-gradient(90deg, #000 55%, transparent 100%); z-index: -1; }
-  .fim__foto img { object-position: 14% 40%; }
+  .fim__foto img { object-position: 30% 40%; transform-origin: 20% 50%; }
   .fim__foto::after { background: linear-gradient(90deg, rgba(16, 11, 22, .8) 0%, rgba(16, 11, 22, .55) 38%, rgba(29, 20, 39, 0) 64%); }
   .fim { --gap: clamp(40px, 4vw, 72px); }
   .fim__texto { margin: 0; padding: 96px 0 96px max(var(--margem), calc((100vw - 1560px) / 2)); max-width: none; gap: 18px; z-index: 1; }

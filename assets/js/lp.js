@@ -148,6 +148,32 @@
     $$('[data-rev]').forEach(function (el) { el.classList.add('is-in'); });
   }
 
+  /* Profundidade: cada camada com data-px anda numa fração da rolagem (teto de 64 px).
+     Só transform, uma escrita por quadro; desligado com prefers-reduced-motion. */
+  (function () {
+    var camadas = $$('[data-px]').map(function (el) {
+      return { el: el, v: parseFloat(el.getAttribute('data-px')) || 0, topo: el.getAttribute('data-px-ref') === 'topo', sec: el.closest('section') || el.parentNode, y: null };
+    });
+    if (reduzMovimento || !camadas.length || !window.requestAnimationFrame) return;
+    var marcado = false;
+    function quadro() {
+      marcado = false;
+      var vh = window.innerHeight;
+      camadas.forEach(function (c) {
+        var r = c.sec.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;                 /* fora da tela: não mexe */
+        var d = c.topo ? Math.max(0, -r.top) : (r.top + r.height / 2 - vh / 2) * -1;
+        var y = Math.max(-64, Math.min(64, d * c.v));
+        y = Math.round(y * 10) / 10;
+        if (y !== c.y) { c.y = y; c.el.style.setProperty('--py', y + 'px'); }
+      });
+    }
+    function pedir() { if (!marcado) { marcado = true; requestAnimationFrame(quadro); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir, { passive: true });
+    pedir();
+  })();
+
   /* ------------------------------------------------------------------------
      4. FORMULÁRIO
      ------------------------------------------------------------------------ */
