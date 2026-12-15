@@ -31,6 +31,7 @@
   --margem: clamp(20px, 4vw, 56px);
   --largura: 1280px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --faixa: 38px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -74,10 +75,21 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .btn .seta { width: 18px; height: 18px; flex: none; transition: transform .25s var(--ease); }
 .btn:hover .seta { transform: translateX(3px); }
 
+/* --- Faixa de urgência ---------------------------------------------------- */
+.faixa { position: relative; z-index: 6; display: flex; align-items: center; height: var(--faixa); overflow: hidden; background: linear-gradient(90deg, #F59248, var(--laranja) 50%, #F59248); color: var(--tinta); text-decoration: none; font-size: 13px; font-weight: 650; letter-spacing: .01em; white-space: nowrap; }
+.faixa__trilho { display: flex; flex: none; will-change: transform; }
+.faixa.is-on .faixa__trilho { animation: faixa 40s linear infinite; }
+.faixa:hover .faixa__trilho, .faixa:focus-visible .faixa__trilho { animation-play-state: paused; }
+.faixa__grupo { display: flex; align-items: center; flex: none; }
+.faixa__grupo span { padding: 0 18px; }
+.faixa__grupo svg { width: 15px; height: auto; flex: none; fill: currentColor; opacity: .8; }
+.faixa:focus-visible { outline-offset: -3px; outline-color: var(--tinta); }
+@keyframes faixa { to { transform: translateX(-50%); } }
+
 /* ==========================================================================
    01 · HERO
    ========================================================================== */
-.topo { position: absolute; z-index: 5; top: 0; left: 0; right: 0; padding: 26px var(--margem) 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.topo { position: absolute; z-index: 5; top: var(--faixa); left: 0; right: 0; padding: 26px var(--margem) 0; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
 .topo__logo { width: 132px; height: auto; }
 .topo__selo { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--claro-2); }
 .topo__selo em { font-size: 1.45em; letter-spacing: 0; text-transform: none; color: #fff; font-weight: 600; margin-left: .15em; }
@@ -123,11 +135,11 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 /* --- Mobile primeiro ----------------------------------------------------- */
 .hero__foto { top: 0; left: 0; right: 0; height: min(118vw, 62svh); min-height: 380px; -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, #000 52%, transparent 100%); }
 .hero__foto img { object-position: 34% 22%; }
-.hero__grade { padding: calc(min(118vw, 62svh) - 34vw) var(--margem) 0; }
-.hero__texto { display: grid; gap: 18px; }
+.hero__grade { padding: calc(min(118vw, 62svh) - 43vw) var(--margem) 0; }
+.hero__texto { display: grid; gap: 16px; }
 .hero__texto .btn { margin-top: 2px; }
 .hero__form { margin: 40px calc(var(--margem) * -1) 0; position: relative; }
-.hero .brilho--a { width: 30vw; max-width: 170px; right: -7vw; top: -17vw; }
+.hero .brilho--a { width: 28vw; max-width: 170px; right: -8vw; top: -12vw; }
 .hero .brilho--form { width: 190px; right: -18px; top: -71px; z-index: 1; }
 .topo__selo { display: none; }
 
@@ -439,7 +451,7 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
   .topo__logo { width: 148px; }
   .topo__selo { display: block; }
 
-  .hero { min-height: max(660px, min(100svh, 940px)); display: grid; padding-bottom: 0; }
+  .hero { min-height: max(660px, min(100svh - var(--faixa), 940px)); display: grid; padding-bottom: 0; }
   .hero__foto { top: 7%; left: -14vw; right: auto; height: 86%; max-height: none; width: auto; aspect-ratio: 1780 / 941;
     -webkit-mask-image: linear-gradient(90deg, #000 36%, transparent 57%), linear-gradient(180deg, transparent 0%, #000 16%, #000 74%, transparent 100%); mask-image: linear-gradient(90deg, #000 36%, transparent 57%), linear-gradient(180deg, transparent 0%, #000 16%, #000 74%, transparent 100%);
     -webkit-mask-composite: source-in; mask-composite: intersect; }
@@ -524,5 +536,8 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .js [data-rev] { opacity: 1; transform: none; }
   .js .lockup em { background-position: 0 0; }
+  .faixa { justify-content: center; }
+  .faixa.is-on .faixa__trilho { animation: none; }
+  .faixa__grupo ~ .faixa__grupo { display: none; }
   .brilho__luz { display: none; }
 }

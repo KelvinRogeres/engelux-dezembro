@@ -42,6 +42,10 @@ Para publicar:
 
 `empreendimento_id` vale `ainda-escolhendo` quando a pessoa não escolhe. Envio duplicado: o botão trava durante o envio e o mesmo cadastro não é reenviado depois do sucesso; o `lead_id` serve de chave de idempotência no CRM.
 
+## Faixa de urgência
+
+Faixa animada no topo, configurada em `FAIXA` no `config.js`: `itens` são os textos, `ativa: false` tira a faixa. Com `FIM: '2026-12-31'` ela ganha "Faltam N dias" (horário de São Paulo) e some depois da data. `FIM` está vazio até o comercial confirmar a vigência. Pausa no hover e no foco, e fica parada para quem desativou animações. O clique leva ao formulário e dispara `hero_cta_click` com `posicao: faixa_topo`.
+
 ## Eventos (dataLayer)
 
 | Evento | Quando | Parâmetros |

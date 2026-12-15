@@ -50,6 +50,37 @@
   track('landing_page_view', { utm_source: origem.utm_source || '(direto)', utm_medium: origem.utm_medium || '(nenhum)', utm_campaign: origem.utm_campaign || '(nenhuma)' });
 
   /* ------------------------------------------------------------------------
+     1b. FAIXA DE URGÊNCIA
+     ------------------------------------------------------------------------ */
+  (function () {
+    var el = $('[data-faixa]'); if (!el) return;
+    var F = CFG.FAIXA || {};
+    var itens = (F.itens || []).slice(), fora = F.ativa === false;
+    if (F.FIM) {
+      /* dias corridos até o fim, pelo calendário de São Paulo */
+      var hoje; try { hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date()); } catch (e) { hoje = new Date().toISOString().slice(0, 10); }
+      var dias = Math.round((Date.parse(F.FIM + 'T00:00:00Z') - Date.parse(hoje + 'T00:00:00Z')) / 864e5);
+      if (isNaN(dias)) dias = null;
+      if (dias !== null && dias < 0) fora = true;
+      else if (dias === 0) itens.unshift('Último dia da campanha');
+      else if (dias === 1) itens.unshift('Só até amanhã');
+      else if (dias !== null) itens.unshift('Faltam ' + dias + ' dias');
+    }
+    if (fora || !itens.length) { el.remove(); document.documentElement.style.setProperty('--faixa', '0px'); return; }
+    var estrela = '<svg viewBox="-352 -264 704 528"><use href="#estrela"/></svg>';
+    var grupo = '<span class="faixa__grupo">' + itens.map(function (t) { return '<span>' + esc(t) + '</span>' + estrela; }).join('') + '</span>';
+    var trilho = $('.faixa__trilho', el);
+    trilho.innerHTML = grupo;
+    /* repete até cobrir duas telas, em número par de grupos, para o laço de -50% não ter emenda */
+    var larg = trilho.firstChild.getBoundingClientRect().width || 600;
+    var n = Math.max(2, Math.ceil((Math.max(window.innerWidth, 1920) * 2) / larg)); if (n % 2) n++;
+    trilho.innerHTML = new Array(n + 1).join(grupo);
+    trilho.style.animationDuration = Math.round(larg * n / 2 / 42) + 's';      /* ~42 px por segundo */
+    $('[data-faixa-sr]', el).textContent = itens.join('. ').replace(/\*/g, '') + '. Ir para o cadastro.';
+    el.classList.add('is-on');
+  })();
+
+  /* ------------------------------------------------------------------------
      2. EMPREENDIMENTOS
      ------------------------------------------------------------------------ */
   var AVIF = !document.documentElement.hasAttribute('data-sem-avif');
@@ -305,6 +336,7 @@
       var qual = cta.getAttribute('data-cta');
       if (qual === 'hero') track('hero_cta_click', { posicao: 'hero' });
       if (qual === 'fixo') track('hero_cta_click', { posicao: 'cta_fixo' });
+      if (qual === 'faixa') track('hero_cta_click', { posicao: 'faixa_topo' });
       irParaForm(qual === 'fixo' ? maisPerto() : 'hero');
       return;
     }

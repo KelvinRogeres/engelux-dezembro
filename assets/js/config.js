@@ -32,6 +32,17 @@ window.LP_CONFIG = {
   POLITICA_URL: 'https://www.engelux.com.br/politica-de-privacidade',
   TEXTO_CONSENTIMENTO: 'Aceito que a Engelux entre em contato por WhatsApp, telefone e e-mail sobre os empreendimentos e li a Política de Privacidade.',
 
+  /* --- Faixa de urgência no topo ------------------------------------------
+     ativa: false tira a faixa.
+     FIM: data do último dia da campanha (AAAA-MM-DD). Com a data, a faixa
+     ganha "Faltam N dias" calculado no horário de São Paulo e some sozinha
+     depois do fim. Deixe vazio até o comercial confirmar a vigência. */
+  FAIXA: {
+    ativa: true,
+    itens: ['Último mês com a tabela 2026', 'Descontos de até R$ 18 mil*', 'Condições especiais de dezembro'],
+    FIM: ''
+  },
+
   /* --- Comercial ----------------------------------------------------------
      false = a LP não mostra preço (só desconto), como nas peças aprovadas.
      true  = mostra "a partir de" quando o produto tiver o campo
