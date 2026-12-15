@@ -115,11 +115,11 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .lockup span { display: block; }
 .lockup em { display: inline-block; font-weight: 750; letter-spacing: -.025em; padding-right: .06em; }
 .lockup__1 { display: flex !important; align-items: baseline; gap: calc(var(--lk) * .035); }
-.lockup__1 .lockup__tem { font-size: calc(var(--lk) * .215); letter-spacing: -.01em; }
+.lockup__1 .lockup__tem { font-size: calc(var(--lk) * .335); letter-spacing: -.02em; }
 .lockup__1 em { font-size: calc(var(--lk) * .66); }
 .lockup em { color: var(--destaque); }
-.lockup__2 { font-size: calc(var(--lk) * .235); letter-spacing: -.015em; margin: calc(var(--lk) * .04) 0 calc(var(--lk) * .01); }
-.lockup__3 { display: flex !important; align-items: baseline; margin-left: calc(var(--lk) * -.035); }
+.lockup__2 { font-size: calc(var(--lk) * .335); letter-spacing: -.02em; margin: calc(var(--lk) * .02) 0 calc(var(--lk) * -.01); white-space: nowrap; }
+.lockup__3 { display: flex !important; align-items: baseline; }
 .lockup__3 em { font-size: var(--lk); line-height: .98; }
 
 /* Oferta: faixa de fios finos como no KV */
