@@ -305,16 +305,49 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 /* ==========================================================================
    RODAPÉ
    ========================================================================== */
-.rodape { background: var(--noite); padding: 44px var(--margem) 120px; font-size: 12.5px; line-height: 1.6; color: var(--claro-3); }
-.rodape__dentro { max-width: var(--largura); margin-inline: auto; display: grid; gap: 26px; }
-.rodape__topo { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--fio); }
-.rodape__logo { width: 124px; }
-.rodape__links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
-.rodape__links a { color: var(--claro-2); text-underline-offset: 3px; display: inline-flex; min-height: 44px; align-items: center; }
-.rodape__links a:hover { color: #fff; }
+.rodape { background: var(--noite); padding: 44px var(--margem) 48px; font-size: 12.5px; line-height: 1.6; color: var(--claro-3); }
+.rodape__dentro { max-width: var(--largura); margin-inline: auto; }
 .rodape__legal { display: grid; gap: 12px; }
 .rodape__legal h2 { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--claro-2); }
 .rodape__legal strong { color: var(--claro-2); font-weight: 600; }
+
+/* Rodapé do site engelux.com.br: fundo #1E252E, 1200 px, 83/40 de respiro, texto 14 px */
+.ft { background: #1E252E; color: #fff; padding: 72px 16px 132px; font-size: 14px; line-height: 20px; }
+.ft a { color: inherit; text-decoration: none; }
+.ft__dentro { max-width: 1200px; margin-inline: auto; padding-inline: 16px; }
+.ft__topo { display: flex; flex-direction: column; margin-bottom: 64px; }
+.ft__marca { display: flex; flex-direction: column; gap: 20px; margin-bottom: 40px; }
+.ft__marca img { width: 206px; height: auto; }
+.ft__fones { display: grid; gap: 20px; margin-top: 16px; }
+.ft__fones p { display: flex; flex-direction: column; gap: 4px; }
+.ft__fones a { font-weight: 600; min-height: 28px; display: inline-flex; align-items: center; }
+.ft__fones a:hover, .ft__base a:hover { text-decoration: underline; }
+.ft__nav { margin-bottom: 80px; }
+.ft__nav > ul { display: flex; flex-direction: column; gap: 40px; }
+.ft__nav li ul { display: grid; gap: 8px; margin-top: 12px; }
+.ft__nav a { letter-spacing: .05em; transition: color .15s linear; }
+.ft__nav li ul a:hover { color: #D1D5DB; }
+.ft__t { font-weight: 700; }
+.ft__cliente { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; background: #AE1022; font-weight: 600; }
+.ft__cliente svg { width: 16px; height: 16px; }
+.ft__redes { display: flex; }
+.ft__redes svg { width: 24px; height: 24px; fill: currentColor; }
+.ft__redes--desk { display: none; }
+.ft__redes--mob { gap: 16px; }
+.ft__redes--mob a { border: 1px solid #fff; border-radius: 10px; padding: 10px; }
+.ft hr { border: 0; height: 2px; background: #fff; margin: 0 0 40px; }
+.ft__base { font-size: 12px; line-height: 16px; }
+.ft__base a { text-decoration: underline; }
+@media (min-width: 760px) { .ft { padding: 83px 40px; } }
+@media (min-width: 1024px) {
+  .ft__dentro { padding-inline: 0; }
+  .ft__topo { flex-direction: row; justify-content: space-between; }
+  .ft__marca { margin-bottom: 0; }
+  .ft__nav { margin-bottom: 4px; }
+  .ft__nav > ul { flex-direction: row; }
+  .ft__redes--desk { display: flex; gap: 32px; margin-top: 56px; }
+  .ft__redes--mob { display: none; }
+}
 
 /* --- CTA fixo no celular -------------------------------------------------- */
 .fixo { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(16, 11, 22, 0), rgba(16, 11, 22, .94) 34%); transform: translateY(110%); transition: transform .35s var(--ease); display: flex; gap: 12px; align-items: center; }
@@ -375,7 +408,6 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
   .fim__foto { height: 56vw; max-height: 560px; }
   .fim__texto { margin-top: -22vw; padding-bottom: 48px; max-width: 700px; }
   .fim__form { max-width: 620px; margin: 0 auto; padding-bottom: 72px; }
-  .rodape { padding-bottom: 56px; }
   .fixo { display: none; }
 }
 
