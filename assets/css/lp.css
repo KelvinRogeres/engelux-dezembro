@@ -105,17 +105,17 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .topo__selo { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--claro-2); }
 .topo__selo em { font-size: 1.45em; letter-spacing: 0; text-transform: none; color: #fff; font-weight: 600; margin-left: .15em; }
 
-.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--berinjela); }
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--berinjela); --luz-ry: 62%; --brasa-ry: 46%; }
 .hero__luz { position: absolute; inset: 0; z-index: -3;
   background:
-    radial-gradient(58% 62% at 46% 112%, rgba(236, 118, 44, .96) 0%, rgba(236, 118, 44, .55) 38%, rgba(236, 118, 44, 0) 72%),
+    radial-gradient(58% var(--luz-ry) at 46% calc(100% + 100px), rgba(236, 118, 44, .96) 0%, rgba(236, 118, 44, .55) 38%, rgba(236, 118, 44, 0) 72%),
     radial-gradient(60% 70% at 58% 62%, rgba(122, 44, 82, .85) 0%, rgba(122, 44, 82, 0) 70%),
     radial-gradient(70% 80% at 100% 0%, #150B2E 0%, rgba(21, 11, 46, 0) 70%),
     linear-gradient(180deg, #1A1024 0%, #23142B 100%); }
 .hero__foto { position: absolute; z-index: -2; }
 .hero__foto img { width: 100%; height: 100%; object-fit: cover; }
-.hero__brasa { position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: screen;
-  background: radial-gradient(60% 46% at 50% 104%, rgba(236, 118, 44, .7) 0%, rgba(236, 118, 44, 0) 70%), radial-gradient(50% 50% at 100% 0%, rgba(60, 28, 110, .5) 0%, rgba(60, 28, 110, 0) 70%); }
+.hero__brasa { position: absolute; inset: 0 0 -90px; z-index: -1; pointer-events: none; mix-blend-mode: screen;   /* sobra 90px embaixo: o parallax sobe até 64px sem mostrar a borda */
+  background: radial-gradient(60% var(--brasa-ry) at 50% calc(100% - 60px), rgba(236, 118, 44, .7) 0%, rgba(236, 118, 44, 0) 70%), radial-gradient(50% 50% at 100% 0%, rgba(60, 28, 110, .5) 0%, rgba(60, 28, 110, 0) 70%); }
 .hero__grade { position: relative; }
 .hero__texto { position: relative; }
 .hero__apoio { color: var(--claro-2); max-width: 30em; }
@@ -147,6 +147,7 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .hero__foto { top: 0; left: 0; right: 0; height: var(--hf); -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, #000 52%, transparent 100%); }
 .hero__foto img { object-position: 34% 22%; }
 .hero { --hf: clamp(260px, 50svh, 100vw); }
+@media (max-width: 1239px) { .hero { --luz-ry: 520px; --brasa-ry: 380px; } }   /* hero alto: raio fixo para a luz não virar coluna */
 .hero__grade { padding: calc(var(--hf) - 36vw) var(--margem) 0; }
 .hero__texto { display: grid; gap: 16px; }
 .hero__texto .btn { margin-top: 2px; }
