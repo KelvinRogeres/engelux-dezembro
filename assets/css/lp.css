@@ -144,12 +144,19 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .oferta__nota a { text-underline-offset: 3px; }
 
 /* --- Mobile primeiro ----------------------------------------------------- */
-.hero__foto { top: 0; left: 0; right: 0; height: min(118vw, 62svh); min-height: 380px; -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, #000 52%, transparent 100%); }
+.hero__foto { top: 0; left: 0; right: 0; height: var(--hf); -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 100%); mask-image: linear-gradient(180deg, #000 52%, transparent 100%); }
 .hero__foto img { object-position: 34% 22%; }
-.hero__grade { padding: calc(min(118vw, 62svh) - 43vw) var(--margem) 0; }
+.hero { --hf: clamp(260px, 50svh, 100vw); }
+.hero__grade { padding: calc(var(--hf) - 36vw) var(--margem) 0; }
 .hero__texto { display: grid; gap: 16px; }
 .hero__texto .btn { margin-top: 2px; }
-.hero__form { margin: 40px calc(var(--margem) * -1) 0; position: relative; }
+.hero__form { margin: 24px calc(var(--margem) * -1) 0; position: relative; }
+@media (max-width: 759px) {
+  .hero__apoio, .hero__texto .btn { display: none; }
+  .oferta > div { padding: 11px 14px 12px; }
+  .oferta__valor { font-size: clamp(28px, 8.6vw, 40px); }
+  .oferta__tab { font-size: clamp(17px, 5vw, 24px); }
+}
 .hero .brilho--a { width: 28vw; max-width: 170px; right: -8vw; top: -12vw; }
 .hero .brilho--form { width: 190px; right: -18px; top: -71px; z-index: 1; }
 .topo__selo { display: none; }
@@ -442,7 +449,11 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
   .fim__foto { height: 56vw; max-height: 560px; }
   .fim__texto { margin-top: -22vw; padding-bottom: 48px; max-width: 700px; }
   .fim__form { max-width: 620px; margin: 0 auto; padding-bottom: 72px; }
-  .fixo { display: none; }
+  /* a partir do tablet a barra vira uma faixa fina no topo */
+  .fixo { top: 0; bottom: auto; padding: 10px var(--margem); background: rgba(16, 11, 22, .97); border-bottom: 1px solid var(--fio); transform: translateY(-110%); justify-content: center; gap: 28px; pointer-events: auto; }
+  .fixo__txt { flex: none; display: flex; align-items: baseline; gap: 14px; font-size: 14px; }
+  .fixo__txt strong { display: inline; font-size: 16px; }
+  .fixo .btn { min-height: 42px; padding: 9px 22px; }
 }
 
 /* Faixa intermediária: nome e oferta lado a lado, fachada dentro da foto */
@@ -452,8 +463,8 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
   .emp__fachada { bottom: 24px; }
   .emp__info { grid-column: 1; padding: 52px 0 0 var(--margem); min-height: 0; }
   .emp__resto { display: contents; }
-  .emp__oferta { grid-column: 2; grid-row: 2; align-self: end; justify-items: end; text-align: right; padding: 0 var(--margem) 8px 0; }
-  .emp__valor { justify-content: flex-end; }
+  .emp__oferta { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; justify-items: start; text-align: left; gap: 6px; padding: 0 var(--margem) 8px 0; }
+  .emp__valor { justify-content: flex-start; flex-wrap: nowrap; }
   .emp__oferta strong { font-size: 64px; }
   .emp__preco, .emp__fatos, .emp__acao { grid-column: 1 / -1; width: auto; margin: 22px var(--margem) 0; }
   .emp__acao { margin-top: 20px; }

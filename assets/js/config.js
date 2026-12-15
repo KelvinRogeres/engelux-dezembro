@@ -39,7 +39,7 @@ window.LP_CONFIG = {
      depois do fim. Deixe vazio até o comercial confirmar a vigência. */
   FAIXA: {
     ativa: true,
-    itens: ['Último mês com a tabela 2026', 'Descontos de até R$ 18 mil*', 'Condições especiais de dezembro'],
+    itens: ['Última oportunidade com a tabela 2026', 'Descontos de até R$ 18 mil*', 'Condições especiais de dezembro'],
     FIM: ''
   },
 
