@@ -62,14 +62,21 @@
       '<img src="assets/img/' + img.base + '-' + meio + '.jpg" srcset="' + set('jpg') + '" sizes="' + sizes + '" width="' + img.w + '" height="' + img.h + '" alt="' + esc(img.alt) + '" loading="lazy" decoding="async" style="object-position:' + (img.pos || '50% 50%') + '"' + (cls ? ' class="' + cls + '"' : '') + '>' +
       '</picture>';
   }
+  /* Ícone de cada fato, escolhido pelo texto; sem correspondência, a estrela da campanha */
+  var ICONES = [[/dorm|apartamento/i, 'cama'], [/piscina/i, 'piscina'], [/fitness|academia/i, 'fitness'], [/varanda/i, 'varanda'], [/esta[cç][aã]o|metr[oô]/i, 'trem'], [/decorado/i, 'sofa'], [/simula/i, 'calc']];
+  function icone(f) {
+    var id = 'estrela';
+    for (var i = 0; i < ICONES.length; i++) if (ICONES[i][0].test(f)) { id = ICONES[i][1]; break; }
+    return '<svg class="emp__ico" aria-hidden="true"><use href="#ico-' + id + '"/></svg>';
+  }
   var lista = $('[data-emps]');
   if (lista) {
     lista.innerHTML = EMPS.map(function (e) {
       var o = e.oferta || {};
       return '<article class="emp" id="emp-' + e.id + '" data-emp="' + e.id + '" style="--cor:' + (e.cor || '#D38D61') + '" aria-labelledby="nome-' + e.id + '" data-rev>' +
         '<div class="emp__fotos">' +
-          '<div class="emp__foto">' + picture(e.foto, '(min-width: 1180px) 58vw, 100vw') + '</div>' +
-          (e.fachada ? '<div class="emp__fachada">' + picture(e.fachada, '(min-width: 1180px) 200px, (min-width: 760px) 230px, 31vw') + '</div>' : '') +
+          '<div class="emp__foto">' + picture(e.foto, '(min-width: 1240px) 58vw, 100vw') + '</div>' +
+          (e.fachada ? '<div class="emp__fachada"' + (e.fachada.razao ? ' style="--razao:' + e.fachada.razao + '"' : '') + '>' + picture(e.fachada, '(min-width: 1240px) 240px, (min-width: 760px) 26vw, 31vw') + '</div>' : '') +
           (e.legenda ? '<p class="emp__legenda">' + esc(e.legenda) + '</p>' : '') +
         '</div>' +
         '<div class="emp__info">' +
@@ -77,9 +84,9 @@
           '<h3 class="emp__nome" id="nome-' + e.id + '">' + esc(e.nome) + '</h3>' +
         '</div>' +
         '<div class="emp__resto">' +
-          '<p class="emp__oferta"><span>' + esc(o.prefixo) + '</span><strong>' + esc(o.valor) + (o.asterisco ? '<sup>*</sup>' : '') + '</strong>' + (o.sufixo ? '<span>' + esc(o.sufixo) + '</span>' : '') + '</p>' +
+          '<p class="emp__oferta"><span class="emp__rot">' + esc(o.prefixo) + '</span><span class="emp__valor"><strong>' + esc(o.valor) + (o.asterisco ? '<sup>*</sup>' : '') + '</strong>' + (o.sufixo ? ' <small>' + esc(o.sufixo) + '</small>' : '') + '</span></p>' +
           (CFG.MOSTRAR_PRECO && e.preco ? '<p class="emp__preco">A partir de <strong>' + esc(e.preco.aPartirDe) + '</strong>* · ' + esc(e.preco.ref) + '</p>' : '') +
-          '<ul class="emp__fatos">' + e.fatos.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+          '<ul class="emp__fatos">' + e.fatos.map(function (f) { return '<li>' + icone(f) + esc(f) + '</li>'; }).join('') + '</ul>' +
           '<div class="emp__acao">' +
             '<a class="btn btn--fio" href="#cadastro-final" data-escolher="' + e.id + '">' + esc(e.cta) + ' <svg class="seta" aria-hidden="true"><use href="#seta"/></svg></a>' +
             '<p class="emp__ok" role="status"><svg width="16" height="16" aria-hidden="true"><use href="#check"/></svg>' + esc(e.nome) + ' já está selecionado no seu cadastro.</p>' +

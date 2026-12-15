@@ -14,7 +14,7 @@ window.LP_EMPREENDIMENTOS = [
     regiao: 'Zona Oeste',
     status: 'Em construção',
     cor: '#C4573F',                         /* acento do produto */
-    oferta: { prefixo: 'Descontos de até', valor: 'R$ 18 mil', sufixo: '', asterisco: true },
+    oferta: { prefixo: 'Dezembro com até', valor: 'R$ 18 mil', sufixo: 'de desconto', asterisco: true },
     nota: 'Desconto máximo em unidades selecionadas.',
     fatos: [
       'Mais de 25 itens de lazer',
@@ -23,8 +23,8 @@ window.LP_EMPREENDIMENTOS = [
       'Área fitness equipada'
     ],
     cta: 'Tenho interesse no Terranoá',
-    foto: { base: 'terranoa-beach', larguras: [640, 1000, 1600], w: 1600, h: 900, alt: 'Perspectiva artística da quadra de beach tennis do Terranoá, com jardins e as torres ao fundo.', pos: '50% 60%' },
-    fachada: { base: 'terranoa-fachada', larguras: [420, 687], w: 687, h: 1080, alt: 'Perspectiva artística da fachada da torre do Terranoá.', pos: '50% 30%' },
+    foto: { base: 'terranoa-beach', larguras: [640, 1000, 1600, 2400], w: 2400, h: 1350, alt: 'Perspectiva artística da quadra de beach tennis do Terranoá, com jardins e as torres ao fundo.', pos: '50% 60%' },
+    fachada: { base: 'terranoa-fachada', larguras: [420, 700, 1100], w: 1100, h: 1729, alt: 'Perspectiva artística da fachada da torre do Terranoá.', pos: '50% 30%' },
     legenda: 'Perspectivas artísticas da quadra de beach tennis e da fachada.'
   },
   {
@@ -45,7 +45,7 @@ window.LP_EMPREENDIMENTOS = [
     ],
     cta: 'Tenho interesse no Aura',
     foto: { base: 'aura-praca', larguras: [560, 800, 1200], w: 1200, h: 759, alt: 'Perspectiva ilustrada da praça contemplativa do Aura, com árvores floridas e bancos.', pos: '50% 55%' },
-    fachada: { base: 'aura-fachada', larguras: [420, 700, 1200], w: 1200, h: 858, alt: 'Perspectiva ilustrada da fachada do Aura Jaçanã.', pos: '48% 50%' },
+    fachada: { base: 'aura-fachada', larguras: [420, 700, 1200, 1511], w: 1511, h: 1080, alt: 'Perspectiva ilustrada da fachada do Aura Jaçanã.', pos: '52% 50%', razao: '6 / 5' },
     legenda: 'Perspectivas ilustradas da praça contemplativa e da fachada.'
   },
   {
@@ -65,8 +65,8 @@ window.LP_EMPREENDIMENTOS = [
       'Simulação gratuita'
     ],
     cta: 'Tenho interesse no Solaris',
-    foto: { base: 'solaris-piscina', larguras: [640, 1000, 1600], w: 1600, h: 963, alt: 'Perspectiva ilustrada da piscina do Solaris, com deck e espreguiçadeiras.', pos: '50% 55%' },
-    fachada: { base: 'solaris-fachada', larguras: [420, 700, 1026], w: 1026, h: 1080, alt: 'Perspectiva ilustrada da fachada do Solaris ao entardecer.', pos: '50% 40%' },
+    foto: { base: 'solaris-piscina', larguras: [640, 1000, 1600, 2400], w: 2400, h: 1446, alt: 'Perspectiva ilustrada da piscina do Solaris, com deck e espreguiçadeiras.', pos: '50% 55%' },
+    fachada: { base: 'solaris-fachada', larguras: [420, 700, 1100], w: 1100, h: 1158, alt: 'Perspectiva ilustrada da fachada do Solaris ao entardecer.', pos: '60% 45%' },
     legenda: 'Perspectivas ilustradas da piscina e da fachada.'
   },
 
