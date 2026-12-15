@@ -234,7 +234,7 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .motivos li:nth-child(even) { padding-left: 22px; }
 .motivos li:nth-child(n+3) { border-top: 1px solid rgba(211, 141, 97, .5); }
 .motivos__num { font-size: clamp(46px, 14.5vw, 96px); font-weight: 800; letter-spacing: -.045em; line-height: .9; color: #fff; }
-.motivos__num small { font-size: .3em; font-weight: 600; letter-spacing: 0; margin-left: .12em; color: var(--cobre-claro); }
+.motivos__num small { display: inline-block; font-size: .46em; font-weight: 700; letter-spacing: 0; margin-left: .06em; color: var(--cobre-claro); vertical-align: top; line-height: 1; transform: translateY(-.04em); }
 .motivos__nome { font-size: 15px; font-weight: 650; margin-top: 6px; }
 .motivos__txt { font-size: 13px; line-height: 1.45; color: var(--claro-2); max-width: 19em; }
 .motivos .brilho { width: clamp(84px, 24vw, 150px); inset: 0; margin: auto; }
