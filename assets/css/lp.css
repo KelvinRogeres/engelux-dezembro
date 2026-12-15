@@ -110,7 +110,7 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
 .lockup__ponto { font-size: calc(var(--lk) * .2); margin-left: calc(var(--lk) * .01); }
 
 /* Oferta: faixa de fios finos como no KV */
-.oferta { display: grid; grid-template-columns: auto auto; justify-content: start; border: 1px solid var(--fio); }
+.oferta { display: grid; grid-template-columns: auto 1fr; border: 1px solid var(--fio); }
 .oferta > div { padding: 12px 18px 13px; display: grid; align-content: center; gap: 2px; }
 .oferta > div + div { border-left: 1px solid var(--fio); }
 .oferta__rot { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--claro-2); }
@@ -381,7 +381,11 @@ sup { font-size: .5em; vertical-align: super; line-height: 0; }
   .hero__foto img { object-position: 0% 30%; }
   .hero__grade { padding-top: min(40vw, 380px); }
   .lockup { --lk: 15vw; }
-  .hero__texto { max-width: 620px; margin-left: auto; margin-right: 6%; }
+  .hero__texto { max-width: 620px; margin-inline: auto; justify-items: start; }
+  .hero__texto > * { min-width: 0; }
+  .oferta { display: inline-grid; grid-template-columns: auto auto; }
+  .hero__texto .btn { min-width: 320px; }
+  .hero__apoio { max-width: 34em; }
   .hero__form { margin: 56px auto 0; max-width: 620px; }
   .hero__form .painel, .fim__form .painel { padding: 36px 40px; }
   .hero .brilho--a { width: 170px; right: auto; left: -110px; top: -110px; }
